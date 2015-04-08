@@ -16,7 +16,7 @@ return HttpResponse("logged in as %s" % Employee.objects.get(pk=request.COOKIES[
     > Are you talking about the redirect that takes you to 127.0.0.1/waiter if you log in properly? that's in waiter_login(), but it's initiated in login.html via the form submission.  The form's action is set to be /waiter/login/, and then in views.py's waiter_login(), I check to see if request.method == 'POST'.  When the form is submitted, it's submitted via POST, and that's how we know someone just submitted a form to the page. Then I do the processing there.
 
 5.  I need to know how to query if a table exists so I can display it with selectable jquery objects.  
-    > You don't need to do this. The better way to do it would be to query a list of all tables that match the waiter in question. i.e., Waiter.objects.get(employee__passkey=[uid]).tables.all() where [uid] is the UID from the cookie.
+    > You don't need to do this. The better way to do it would be to query a list of all tables that match the waiter in question. i.e., Waiter.objects.get(employee__passkey=[passkey]).tables.all() where [passkey] is queried via the UID from the cookie. i.e. passkey = Employees.objects.get(id=uid)
     > But really, I know you want to learn this stuff, but you don't need to worry about this right now. If you can just get a static HTML/CSS/Jquery page done that even displays a single test table, I can do this backend work that hooks it up and displays actual tables from our database.
 
 6. I have some jquery buttons which I want to redirect to a new html page, how do I do the redirect and I will need to send some info perhaps with it 
